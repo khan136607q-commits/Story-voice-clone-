@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>Personal Voice Studio</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <div class="eyebrow">PRIVATE CREATOR TOOL</div>
+      <h1>Personal Voice Studio</h1>
+      <p class="muted">Your recording workspace — designed for Android.</p>
+    </header>
+
+    <section class="panel">
+      <h2>1. Record your voice</h2>
+      <p class="muted">Use a quiet room. Keep the phone about 15–20 cm away and speak naturally.</p>
+      <div class="timer" id="timer">00:00</div>
+      <div class="actions">
+        <button id="recordBtn" class="primary">Start recording</button>
+        <button id="stopBtn" disabled>Stop</button>
+      </div>
+      <p class="status" id="recordStatus" aria-live="polite">Microphone has not been used yet.</p>
+    </section>
+
+    <section class="panel">
+      <h2>2. Add an existing recording</h2>
+      <label class="filepick">
+        <input id="audioFile" type="file" accept="audio/*">
+        <span>Choose audio file</span>
+      </label>
+      <p class="hint">WAV is preferred for voice samples. This first version also accepts common phone audio formats.</p>
+    </section>
+
+    <section class="panel">
+      <h2>3. Review your sample</h2>
+      <div id="emptyState" class="empty">No recording selected yet.</div>
+      <div id="sampleArea" hidden>
+        <div class="sampleName" id="sampleName"></div>
+        <audio id="player" controls></audio>
+        <div class="actions">
+          <button id="downloadBtn">Download recording</button>
+          <button id="clearBtn" class="danger">Clear sample</button>
+        </div>
+        <p class="status" id="sampleStatus"></p>
+      </div>
+    </section>
+
+    <section class="panel note">
+      <h2>What this version does</h2>
+      <p>This is the first, local recording module. It records or previews audio in your browser. It does not upload your voice to a server or clone it yet.</p>
+      <p><strong>Next:</strong> prepare a longer clean voice dataset, then connect a self-hosted open-source speech engine.</p>
+    </section>
+
+    <footer>Private Voice Studio · Prototype v1</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
